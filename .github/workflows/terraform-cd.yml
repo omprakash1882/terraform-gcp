@@ -1,0 +1,38 @@
+# Runs on merge to main: promotes the change dev -> staging -> prod.
+# staging and prod pause for approval via GitHub Environment protection rules.
+name: terraform-cd
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "envs/**"
+      - "modules/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# Never run two deployments of main at the same time.
+concurrency:
+  group: terraform-cd
+  cancel-in-progress: false
+
+jobs:
+  dev:
+    uses: ./.github/workflows/terraform-deploy.yml
+    with:
+      environment: dev
+
+  staging:
+    needs: dev
+    uses: ./.github/workflows/terraform-deploy.yml
+    with:
+      environment: staging
+
+  prod:
+    needs: staging
+    uses: ./.github/workflows/terraform-deploy.yml
+    with:
+      environment: prod
