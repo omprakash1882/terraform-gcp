@@ -30,7 +30,7 @@ jobs:
     name: fmt / validate / lint / security
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -75,7 +75,7 @@ jobs:
       run:
         working-directory: envs/${{ matrix.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Authenticate to GCP (read-only)
         uses: google-github-actions/auth@v2
